@@ -1,25 +1,30 @@
 # NFL Learning Hub
 
-## Project Overview
+NFL Learning Hub is a web application designed to help users learn about the National Football League (NFL), explore educational topics, and track their learning progress.
 
-NFL Learning Hub is a beginner-friendly educational web application designed to help users learn the fundamentals of American football and the NFL.
+The application combines a React frontend with a Node.js/Express backend, MongoDB database, and JWT authentication to provide a functional and interactive learning experience.
 
-Users can explore educational topics, track their learning progress, create accounts, and access a protected learning dashboard.
+## Live Application
 
-The project demonstrates frontend development, backend API integration, database connectivity, authentication, and responsive web design.
+**Deployed Website:** https://nfl-react-beginners.vercel.app/
+
+**Frontend Repository:** https://github.com/GhoulURG/NFL-React-Beginners
+
+**Backend Repository:** https://github.com/GhoulURG/Overwatch_Collegiate_Hub
+
+**Project Plan:** [PROJECT_PLAN.md](./PROJECT_PLAN.md)
 
 ## Features
 
-- Browse educational NFL learning topics.
-- Filter topics by completion status.
-- Mark topics as completed or incomplete.
-- Track learning progress with a progress bar.
-- Save learning progress using browser local storage.
-- Register a new student account.
-- Log in using email and password.
-- Authenticate users using JSON Web Tokens (JWT).
-- Access protected dashboard information.
-- Log out of an authenticated session.
+- **NFL Learning Topics:** Explore educational content about the NFL.
+- **Topic Filtering:** Filter learning topics to find relevant information.
+- **Learning Progress Tracking:** Track completed learning topics with a progress indicator.
+- **Progress Persistence:** Learning progress is saved in the browser using localStorage.
+- **User Registration:** Create an account using the registration system.
+- **User Login:** Authenticate using registered account credentials.
+- **Protected Dashboard:** Access protected application content after successfully logging in.
+- **JWT Authentication:** Secure protected API requests using JSON Web Tokens.
+- **Authorization:** Restrict administrator-only functionality to authorized users.
 
 ## Technologies Used
 
@@ -29,170 +34,216 @@ The project demonstrates frontend development, backend API integration, database
 - JavaScript
 - HTML
 - CSS
+- Fetch API
+- Browser localStorage
 
 ### Backend
 - Node.js
 - Express.js
-- MongoDB Atlas
+- MongoDB
 - Mongoose
-- JSON Web Tokens (JWT)
 - bcryptjs
+- JSON Web Tokens (jsonwebtoken)
+- CORS
+- dotenv
 
-### Development Tools
-- Visual Studio Code
-- Git and GitHub
-- Postman
-- Google Chrome
+### Deployment and Services
+- Vercel — Frontend hosting
+- Render — Backend hosting
+- MongoDB Atlas — Database hosting
+- GitHub — Source code management
 
-## Project Structure
+## Application Architecture
 
-```text
-NFL-React-Beginners/
-├── public/
-├── src/
-│   ├── components/
-│   │   ├── Header.jsx
-│   │   ├── TopicCard.jsx
-│   │   ├── TopicList.jsx
-│   │   ├── FilterControls.jsx
-│   │   ├── Footer.jsx
-│   │   ├── Login.jsx
-│   │   ├── Register.jsx
-│   │   └── ProtectedDashboard.jsx
-│   ├── data/
-│   │   └── nflTopics.js
-│   ├── services/
-│   │   └── api.js
-│   ├── App.jsx
-│   ├── App.css
-│   └── index.css
-├── .env
-├── PROJECT_PLAN.md
-├── README.md
-└── package.json
-```
+The application uses a frontend/backend architecture.
+
+1. The React frontend displays NFL learning content and provides the user interface.
+2. The frontend communicates with the Express backend through API requests.
+3. The backend handles registration, login, authentication, and protected requests.
+4. MongoDB Atlas stores registered user account information.
+5. JWT authentication verifies users when they access protected backend endpoints.
+6. Browser localStorage saves learning progress on the user's device.
+
+**Important:** User accounts are stored in MongoDB. Learning progress is currently stored locally in the browser rather than in MongoDB.
 
 ## Installation and Setup
 
 ### Requirements
 
+Before running the application locally, install:
+
 - Node.js and npm
 - Git
-- MongoDB Atlas account
-- Visual Studio Code
+- MongoDB Atlas account or another MongoDB connection
 
 ### 1. Clone the Frontend Repository
 
 ```bash
 git clone https://github.com/GhoulURG/NFL-React-Beginners.git
+```
+
+Navigate into the project:
+
+```bash
 cd NFL-React-Beginners
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
 ### 2. Configure the Frontend
 
-Create a `.env` file in the frontend project directory:
+Create a `.env` file in the frontend project root.
+
+Add:
 
 ```env
 VITE_API_URL=http://localhost:5001
 ```
 
-### 3. Configure the Backend
+This tells the frontend where to find the locally running backend.
 
-Clone the backend repository:
+### 3. Clone the Backend Repository
+
+In a separate terminal:
 
 ```bash
 git clone https://github.com/GhoulURG/Overwatch_Collegiate_Hub.git
+```
+
+Navigate into the backend directory:
+
+```bash
 cd Overwatch_Collegiate_Hub/backend
+```
+
+Install dependencies:
+
+```bash
 npm install
 ```
 
-Create a backend `.env` file containing your MongoDB connection string and JWT secret.
+### 4. Configure the Backend
 
-Do not publish your environment variables or credentials to GitHub.
+Create a `.env` file inside the backend directory.
 
-### 4. Start the Backend
+Add the following variables using your own credentials:
 
-From the backend directory:
+```env
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_jwt_secret
+FRONTEND_URL=http://localhost:5173
+```
+
+Do not publish your `.env` file or share your database credentials or JWT secret.
+
+### 5. Start the Backend
+
+From the backend directory, run:
 
 ```bash
 npm start
 ```
 
-The backend runs on:
+The backend should connect to MongoDB and start on:
 
-`http://localhost:5001`
+```text
+http://localhost:5001
+```
 
-### 5. Start the Frontend
+### 6. Start the Frontend
 
-Open a second terminal in the frontend directory:
+From the frontend project directory, run:
 
 ```bash
 npm run dev
 ```
 
-Open the local application at:
+Vite will provide a local development address, normally:
 
-`http://localhost:5173`
+```text
+http://localhost:5173
+```
+
+Open that address in your browser to use the application locally.
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
+The backend provides authentication and protected application endpoints.
+
+| Method | Endpoint | Purpose |
 |---|---|---|
-| POST | `/api/auth/signup` | Register a new account |
-| POST | `/api/auth/login` | Authenticate a user |
+| POST | `/api/auth/signup` | Register a new user |
+| POST | `/api/auth/login` | Authenticate an existing user |
 | GET | `/api/protected` | Access protected information |
 | GET | `/api/protected/admin` | Access administrator-only information |
-| GET | `/api/games` | Retrieve game-related backend information |
 
-## Authentication and Security
+### Authentication
 
-The application uses JSON Web Tokens to authenticate users.
+User passwords are hashed using bcryptjs before being stored.
 
-Passwords are hashed using bcryptjs before being stored in MongoDB.
+After a successful login, the backend generates a JSON Web Token (JWT). The frontend uses the token when requesting protected resources.
 
-Protected endpoints require a valid authentication token. Administrator-only endpoints also verify the user's role.
-
-## Learning Progress
-
-Learning topics are stored in the frontend application.
-
-Completed topics are saved using browser local storage, allowing progress to remain available after refreshing the page in the same browser.
-
-Progress is currently browser-specific and is not synchronized between different devices or user accounts.
+Protected endpoints verify the token before allowing access.
 
 ## Testing
 
-The following functionality has been tested:
+The application was tested locally and through its deployed environment.
 
-- Account registration.
-- Duplicate account registration rejection.
-- Successful login.
-- Invalid login rejection.
-- Protected endpoint access.
-- Unauthorized endpoint rejection.
-- Administrator authorization checks.
-- Learning topic completion.
-- Learning progress persistence after refreshing.
-- Logout functionality.
+The following functionality was verified:
+
+| Test | Expected Result |
+|---|---|
+| Register a new account | Successful registration |
+| Register an existing account | Registration rejected |
+| Log in with valid credentials | Successful authentication |
+| Log in with invalid credentials | HTTP 401 Unauthorized |
+| Access protected endpoint with a valid token | HTTP 200 Success |
+| Access protected endpoint without a token | HTTP 401 Unauthorized |
+| Access administrator endpoint as a regular user | HTTP 403 Forbidden |
+| Track learning progress | Progress updates correctly |
+| Refresh learning topics | Progress remains saved in localStorage |
+| Log out | Protected access is removed |
+| Deployed frontend/backend connection | Successful API communication |
+
+The deployed application was also tested to verify that registration, login, protected dashboard access, and logout work through the live website.
+
+## Security
+
+The application includes several security measures:
+
+- Password hashing with bcryptjs.
+- JWT-based authentication.
+- Protected backend routes.
+- Role-based authorization for administrator-only functionality.
+- Environment variables for sensitive backend configuration.
+- CORS configuration to allow requests from approved frontend origins.
+
+Database credentials and authentication secrets should never be committed to the public repository.
 
 ## Future Improvements
 
-Potential future improvements include:
+Potential improvements for future development include:
 
-- Store individual learning progress in MongoDB.
-- Add interactive NFL knowledge quizzes.
-- Track quiz scores.
-- Add administrator tools for managing learning topics.
-- Expand educational content.
-- Deploy the frontend and backend for public access.
+- Saving individual learning progress in MongoDB.
+- Adding more NFL educational topics.
+- Expanding quizzes and interactive learning activities.
+- Adding user profiles and account settings.
+- Providing administrator tools for managing learning content.
+- Adding additional automated application tests.
 
-## Author
+## Project Information
 
-Developed as a final application project for Application Development II.
+**Project:** NFL Learning Hub
 
-GitHub: [GhoulURG](https://github.com/GhoulURG)
+**Course:** Application Development II
 
-Frontend Repository: [NFL-React-Beginners](https://github.com/GhoulURG/NFL-React-Beginners)
+**Developer:** GhoulURG
 
-Backend Repository: [Overwatch_Collegiate_Hub](https://github.com/GhoulURG/Overwatch_Collegiate_Hub)
+**Purpose:** To demonstrate frontend development, backend/API integration, database functionality, authentication, application testing, and deployment.
+
+---
+
