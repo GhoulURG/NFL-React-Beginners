@@ -1,72 +1,198 @@
-<<<<<<< HEAD
-
 # NFL Learning Hub
 
-NFL Learning Hub is a beginner-friendly website about professional
-American football. It introduces football rules, player positions,
-and NFL teams.
+## Project Overview
 
-The project was built with React, JavaScript, CSS, and Vite.
+NFL Learning Hub is a beginner-friendly educational web application designed to help users learn the fundamentals of American football and the NFL.
 
-## Requirements
+Users can explore educational topics, track their learning progress, create accounts, and access a protected learning dashboard.
 
-- Node.js and npm
-- A code editor such as Visual Studio Code
+The project demonstrates frontend development, backend API integration, database connectivity, authentication, and responsive web design.
 
-## Getting Started
+## Features
 
-1. Clone this repository from GitHub:
+- Browse educational NFL learning topics.
+- Filter topics by completion status.
+- Mark topics as completed or incomplete.
+- Track learning progress with a progress bar.
+- Save learning progress using browser local storage.
+- Register a new student account.
+- Log in using email and password.
+- Authenticate users using JSON Web Tokens (JWT).
+- Access protected dashboard information.
+- Log out of an authenticated session.
 
-   ```bash
-   git clone YOUR_REPOSITORY_URL
-   ```
+## Technologies Used
 
-2. Enter the project folder:
+### Frontend
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
 
-   ```bash
-   cd NFL-React-Beginners
-   ```
+### Backend
+- Node.js
+- Express.js
+- MongoDB Atlas
+- Mongoose
+- JSON Web Tokens (JWT)
+- bcryptjs
 
-3. Install the project dependencies:
-
-   ```bash
-   npm install
-   ```
-
-4. Start the development server:
-
-   ```bash
-   npm run dev
-   ```
-
-5. Open the local URL printed in the terminal.
-
-## Available Commands
-
-- `npm run dev` starts the development server.
-- `npm run build` creates an optimized production build in `dist`.
-- `npm run preview` serves the production build locally for testing.
+### Development Tools
+- Visual Studio Code
+- Git and GitHub
+- Postman
+- Google Chrome
 
 ## Project Structure
 
-- `src/App.jsx` contains the main React component.
-- `src/App.css` contains the page styling.
-- `src/index.css` contains global styling.
-- `src/data/nflTopics.js` exports the learning-topic data.
-- `index.html` is the HTML entry point.
-- `package.json` lists dependencies and scripts.
+```text
+NFL-React-Beginners/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── TopicCard.jsx
+│   │   ├── TopicList.jsx
+│   │   ├── FilterControls.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Login.jsx
+│   │   ├── Register.jsx
+│   │   └── ProtectedDashboard.jsx
+│   ├── data/
+│   │   └── nflTopics.js
+│   ├── services/
+│   │   └── api.js
+│   ├── App.jsx
+│   ├── App.css
+│   └── index.css
+├── .env
+├── PROJECT_PLAN.md
+├── README.md
+└── package.json
+```
 
-## Custom JavaScript Module
+## Installation and Setup
 
-The `src/data/nflTopics.js` module exports an array of learning
-topics. `App.jsx` imports the array and uses React to render
-the topic cards dynamically.
+### Requirements
 
-## Production Build
+- Node.js and npm
+- Git
+- MongoDB Atlas account
+- Visual Studio Code
 
-Run `npm run build` to compile the project. Run `npm run preview`
-to test the built website locally.
+### 1. Clone the Frontend Repository
 
-=======
-# NFL-React-Beginners
->>>>>>> 7d9f2b00b43f34d0ab5850d27cecf8cc50e81219
+```bash
+git clone https://github.com/GhoulURG/NFL-React-Beginners.git
+cd NFL-React-Beginners
+npm install
+```
+
+### 2. Configure the Frontend
+
+Create a `.env` file in the frontend project directory:
+
+```env
+VITE_API_URL=http://localhost:5001
+```
+
+### 3. Configure the Backend
+
+Clone the backend repository:
+
+```bash
+git clone https://github.com/GhoulURG/Overwatch_Collegiate_Hub.git
+cd Overwatch_Collegiate_Hub/backend
+npm install
+```
+
+Create a backend `.env` file containing your MongoDB connection string and JWT secret.
+
+Do not publish your environment variables or credentials to GitHub.
+
+### 4. Start the Backend
+
+From the backend directory:
+
+```bash
+npm start
+```
+
+The backend runs on:
+
+`http://localhost:5001`
+
+### 5. Start the Frontend
+
+Open a second terminal in the frontend directory:
+
+```bash
+npm run dev
+```
+
+Open the local application at:
+
+`http://localhost:5173`
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/signup` | Register a new account |
+| POST | `/api/auth/login` | Authenticate a user |
+| GET | `/api/protected` | Access protected information |
+| GET | `/api/protected/admin` | Access administrator-only information |
+| GET | `/api/games` | Retrieve game-related backend information |
+
+## Authentication and Security
+
+The application uses JSON Web Tokens to authenticate users.
+
+Passwords are hashed using bcryptjs before being stored in MongoDB.
+
+Protected endpoints require a valid authentication token. Administrator-only endpoints also verify the user's role.
+
+## Learning Progress
+
+Learning topics are stored in the frontend application.
+
+Completed topics are saved using browser local storage, allowing progress to remain available after refreshing the page in the same browser.
+
+Progress is currently browser-specific and is not synchronized between different devices or user accounts.
+
+## Testing
+
+The following functionality has been tested:
+
+- Account registration.
+- Duplicate account registration rejection.
+- Successful login.
+- Invalid login rejection.
+- Protected endpoint access.
+- Unauthorized endpoint rejection.
+- Administrator authorization checks.
+- Learning topic completion.
+- Learning progress persistence after refreshing.
+- Logout functionality.
+
+## Future Improvements
+
+Potential future improvements include:
+
+- Store individual learning progress in MongoDB.
+- Add interactive NFL knowledge quizzes.
+- Track quiz scores.
+- Add administrator tools for managing learning topics.
+- Expand educational content.
+- Deploy the frontend and backend for public access.
+
+## Author
+
+Developed as a final application project for Application Development II.
+
+GitHub: [GhoulURG](https://github.com/GhoulURG)
+
+Frontend Repository: [NFL-React-Beginners](https://github.com/GhoulURG/NFL-React-Beginners)
+
+Backend Repository: [Overwatch_Collegiate_Hub](https://github.com/GhoulURG/Overwatch_Collegiate_Hub)
